@@ -8,6 +8,16 @@ Totul local, **fără tunel, fără cheie API, fără Node instalat** la cel car
 
 Acum cine clonează vede doar Planul B (`/ui/`), pentru că codul interfeței e doar în Lovable, pe contul tău. De pe contul lui Victor, Lovable răspunde `project_not_found`.
 
+## Extindere (Claudiu, 29 nov. 2026): link public permanent pe Render
+Decizie Claudiu (C), cu acordul omului: pe lângă demo-ul dintr-un clone, prototipul trebuie să meargă **oricând, pentru oricine are linkul, fără laptopurile noastre și fără tunel**.
+- Același FastAPI (API + interfața la `/app/`) rulează pe **Render.com** (plan gratuit, Python, fără Docker), din repo-ul public, cu `render.yaml` în rădăcină. Link unic: `https://<serviciu>.onrender.com/app/`.
+- Regula adresei API din P7 devine generală: când interfața e construită pentru `/app/` (`import.meta.env.BASE_URL !== "/"`), folosește `window.location.origin`, pe orice host (localhost sau Render). Build-ul Lovable (baza `/`) rămâne ca acum.
+- Pe server nu există `claude` CLI și nici cheie: textele din cache merg instant (AI cache), textele noi cad pe rezerva „Regex (simplificat)”. Acceptat pentru linkul public.
+- Limite cunoscute: planul gratuit oprește serviciul după ~15 min fără vizite (prima deschidere ~30–60 s); modelul din memorie e comun tuturor vizitatorilor („Resetează demo” îl curăță); fișierele scrise la rulare se pierd la repornire.
+- Contul Render îl face omul (o singură dată): New → Blueprint → URL-ul repo-ului public → Apply. Fără chei sau variabile secrete.
+- Fișierele noi din rădăcină (`render.yaml`) și eventualele ajustări în `scripts/demo_local.sh`/`README.md` le poate face Claudiu, anunțate în `board/Claudiu.md` cu `@Victor`.
+- Pașii de mai jos rămân valabili; cei care se contrazic cu această extindere sunt înlocuiți de ea. Pasul 9 (nou): deploy Render + test din fereastră privată cu linkul public.
+
 ## Arhitectura aleasă (ca să nu fie ambiguitate)
 - Codul sursă Lovable stă în `frontend/lovable-app/`.
 - Build-ul (`frontend/lovable-app/dist/`) se comite în repo, ca să nu fie nevoie de Node.

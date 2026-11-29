@@ -64,3 +64,6 @@ Buget total 15-20 credite.
 **Ce s-a scos din UI și API:** scenariul extrem (`?scenariu=extrem`), `GET /trasee-demo`, `trace_params` și `trace` (butonul „Generează traseu ultima oră”, câmpurile de parametri), modul clic pe hartă pentru locație (butoanele „Cerere racordare casă” și „Fire mutate”), bannerul „DATE FICTIVE” de pe hartă (rămâne o linie în subsolul intro), butoanele „Apel client” și „Om din teren”, etichetele „Predicție AI”/„generat de model”/coduri brute.
 
 **Dependențe de motor** (UI arată „—” până atunci): `banda` și `verificat_om` (V1/V2), `verificare_om` (V5), `cautare_strada` (V6), `analiza_harta` (V3). Secțiunile „Prompt Lovable sesiune 3” și „timeline derulabil” de mai sus sunt superate de P1/P3 (panoul vertical rămâne ca „Listă”); scenariul extrem pomenit în ele nu mai există.
+
+## Interfața în repo
+Ultima interfață Lovable e în `frontend/lovable-app/` (build comis în `dist/`) și se vede la `http://localhost:8000/app/` după `bash scripts/demo_local.sh`, sau pe linkul Render. Detalii, re-export și deploy: `docs/etapa-36-interfata-in-repo.md`.
