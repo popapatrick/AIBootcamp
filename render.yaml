@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: grid-model-prototip
+    name: ppc-gis-autosync
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
