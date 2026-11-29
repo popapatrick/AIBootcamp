@@ -3,6 +3,8 @@
 Live demo: <https://ppc-gis-autosync.onrender.com/app/>
 (it runs on free hosting, so if nobody has opened it for a while the first load takes 30 to 60 seconds)
 
+On the live demo you can also paste or write your own report. Claude Haiku reads it and turns it into a structured event, which takes a few seconds; the panel "Ce a extras AI-ul" shows exactly what it understood. To keep costs bounded, each visitor gets 5 new reports per hour, the whole site gets 50 a day, and a report can be at most 3,000 characters. Past those limits, or if the AI call fails, the report goes through a simpler regex extractor instead, labelled "Regex (simplificat)".
+
 ![The network map after three months of simulated field reports](docs/img/map.jpg)
 
 ## The problem
@@ -57,7 +59,7 @@ bash scripts/demo_local.sh
 
 The script creates a virtual environment, installs [`requirements.txt`](requirements.txt), starts the server on port 8000 and opens <http://localhost:8000/app/>. To use another port, run `PORT=8010 bash scripts/demo_local.sh`. Press Ctrl+C to stop it.
 
-The example reports already have their AI extraction stored in [`data/cache/`](data/cache/), so they show the real AI result with no key. A report you write from scratch falls back to a simpler regex extractor, labelled "Regex (simplificat)" in the interface.
+The example reports already have their AI extraction stored in [`data/cache/`](data/cache/), so they show the real AI result with no key. Locally there is no API key, so a report you write from scratch goes through the regex extractor. To get live AI on your own copy, set `ANTHROPIC_API_KEY` and `EXTRACT_ALLOW_API=1`; the same limits apply.
 
 To check that everything works:
 
