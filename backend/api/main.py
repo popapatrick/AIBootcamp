@@ -5,17 +5,18 @@ Pornire:
 
 Endpoint-uri: /health, POST /rapoarte, GET /retea?data=, GET /evenimente, GET /element/{id}.
 Sesiunea 4: POST /element/{id}/verificare, POST /element/{id}/stergere, /tracking/{genereaza,aplica,ture}, GET /demo/exemple, POST /demo/reset, GET /legenda.
-În plus: /ui = UI plan B (Leaflet), /date = datele instantaneelor disponibile.
+În plus: /app/ = interfața Lovable (dacă există frontend/lovable-app/dist), /ui = UI plan B (Leaflet), /date = datele instantaneelor disponibile.
 """
 from __future__ import annotations
 
+import os
 from datetime import date as _date
 from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import RedirectResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -288,6 +289,24 @@ if _UI.is_dir():
     app.mount("/ui", StaticFiles(directory=_UI, html=True), name="ui")
 
 
+# Interfața Lovable (SPA static, build în frontend/lovable-app/dist), servită la /app/. Calea se poate schimba din APP_UI_DIST (teste).
+_APP = Path(os.environ.get("APP_UI_DIST") or Path(__file__).resolve().parents[2] / "frontend" / "lovable-app" / "dist").resolve()
+_APP_OK = (_APP / "index.html").is_file()
+if _APP_OK:
+    @app.get("/app", include_in_schema=False)
+    def app_redirect():
+        """/app -> /app/ (fără asta rutele relative ale SPA-ului se strică)."""
+        return RedirectResponse("/app/")
+
+    @app.get("/app/{cale:path}", include_in_schema=False)
+    def app_spa(cale: str):
+        """Fișier static din dist dacă există; altfel index.html (fallback SPA, inclusiv rute adânci). index.html: no-cache."""
+        f = (_APP / cale).resolve()
+        if cale and f.is_file() and _APP in f.parents:   # al doilea test: fără ieșire din dist (../)
+            return FileResponse(f)
+        return FileResponse(_APP / "index.html", headers={"Cache-Control": "no-cache"})
+
+
 @app.get("/", include_in_schema=False)
 def root():
-    return RedirectResponse("/ui/" if _UI.is_dir() else "/docs")
+    return RedirectResponse("/app/" if _APP_OK else "/ui/" if _UI.is_dir() else "/docs")

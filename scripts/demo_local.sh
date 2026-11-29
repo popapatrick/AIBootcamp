@@ -27,6 +27,7 @@ if .venv/bin/python -c "import socket,sys; s=socket.socket(); sys.exit(0 if s.co
 fi
 
 URL="http://localhost:$PORT/ui/"
+[ -f frontend/lovable-app/dist/index.html ] && URL="http://localhost:$PORT/app/"
 (
   for _ in $(seq 1 60); do
     if .venv/bin/python -c "import urllib.request,sys; urllib.request.urlopen('http://127.0.0.1:$PORT/health', timeout=1)" >/dev/null 2>&1; then

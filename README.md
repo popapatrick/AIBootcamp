@@ -27,6 +27,14 @@ Scriptul creează `.venv`, instalează `requirements.txt`, pornește API-ul pe `
 - Merge: tot motorul, API-ul și UI-ul Plan B. Extracția textelor de demo vine din cache-ul `data/cache/`; pentru texte noi cade pe un stub regex („Regex (simplificat)"), mai puțin precis decât extracția cu AI.
 - Nu merge: interfața Lovable publică, care cere un API accesibil prin HTTPS/tunel (vezi `frontend/README.md`); standardizarea live cu AI (cere Claude Code autentificat sau o cheie demo).
 
+## Link public (Render)
+
+Interfața (`/app/`) și API-ul rulează din același serviciu FastAPI, pe Render (plan gratuit), la `https://<serviciu>.onrender.com/app/`.
+
+- Deploy (o singură dată): render.com -> New -> Blueprint -> Public Git Repository `https://github.com/popapatrick/AIBootcamp` -> Apply (citește `render.yaml`; fără chei sau variabile secrete).
+- După un push nou: Manual Deploy -> Deploy latest commit, dacă nu se redeployează singur.
+- Limite: după ~15 min fără vizite serviciul adoarme, prima deschidere durează 30-60 s. Modelul din memorie e comun tuturor vizitatorilor; „Resetează demo" îl curăță. Texte noi = „Regex (simplificat)" (nu există `claude` pe server), textele din cache = AI din cache. Date FICTIVE.
+
 ## Verificare
 
 ```bash
