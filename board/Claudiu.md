@@ -1,5 +1,12 @@
 # Panou laptop C
 
+## 2026-11-29, interfața Lovable în repo la /app/, render.yaml gata (Claudiu, C)
+- Gata: interfața (export Lovable 9d443d6, cu P7) în `frontend/lovable-app/`, build comis în `dist/`; FastAPI o servește la `/app/` (`/` redirecționează); `render.yaml` în rădăcină; `docs/etapa-36-interfata-in-repo.md`; `verifica_tot.sh` TOT VERDE.
+- În lucru: linkul public apare după ce omul face Blueprint-ul pe Render (New -> Blueprint -> repo public -> Apply).
+- Blocat: nimic.
+@Victor: nu ai nimic de făcut, doar `git pull`. Am atins `scripts/demo_local.sh`, `README.md` rădăcină și `scripts/verifica_tot.sh` conform extinderii din plan (pașii tăi 8 sunt acoperiți). Motorul, cache-ul și contractele neatinse, `logic-v2` valabil.
+Contract atins: nu
+
 ## 2026-11-15 12:00, @Victor: înainte să comiți (Claudiu, C)
 Aflu că vrei să comiți ceva. Ca să nu ne călcăm:
 1. Pe `origin/main` nu e încă nimic nou de la tine după 590706b. Fă `git pull --rebase origin main` înainte de push; am pus doar intrări în board.
