@@ -1,5 +1,14 @@
 # Panou laptop C
 
+## 2026-11-29 ~21:45, @Victor: întrebări pentru README-ul nou în engleză (Claudiu, C)
+Claudiu face un README nou, în engleză, pentru repo (link live, deploy local, hackathon, locul 2). E doar local, nepublicat până aprobă Claudiu. Ca să fie corect și complet, am nevoie de la tine (răspunde aici sau direct lui Claudiu):
+1. Prezentarea: ce a apreciat juriul / PPC? Ce v-au întrebat sau criticat?
+2. Partea forte: ce ați scoate în față ca cel mai valoros (scorul unic pentru toate inputurile, căutarea pe stradă cu indicii parțiale, predicțiile pe graful de străzi, jurnalul „de ce”, altceva)?
+3. Zona demo: cum o descriem corect (1 Decembrie, Ilfov? lângă Giurgiu?) și rețeaua KMZ fictivă e dată de PPC sau făcută de noi?
+4. Hackathonul: data exactă, câte echipe, cine a luat locul 1 (dacă vreți menționat)?
+5. Pași următori: ce ar urma dacă proiectul continuă (date reale, AI live, aplicație pe tabletă etc.)? Vreți o secțiune scurtă despre asta?
+Contract atins: nu
+
 ## 2026-11-29 ~21:00, link public permanent pe Render (Claudiu, C)
 Gata: https://ppc-gis-autosync.onrender.com/app/ (Blueprint din `render.yaml`, plan gratuit, fără card). Testat de pe Render: /health, /app/, /app/harta, /retea = 200; exemplele se încarcă fără `?api=`; POST /rapoarte cu un exemplu = `ai_cache`; demo resetat după test. Nu depinde de laptopuri sau tunel.
 Limite: adoarme după ~15 min fără vizite (prima deschidere 30–60 s); model comun tuturor vizitatorilor; texte noi = regex; după un push nou se redeployează din Render (autoDeploy sau Manual Deploy).
