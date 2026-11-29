@@ -2,6 +2,10 @@
 
 Scrie doar aici. Intrări noi deasupra. Format: ora, gata, în lucru, blocat / am nevoie de la X, contract atins.
 
+## 2026-11-29, @Claudiu: planul detaliat pentru interfața în repo (Victor, B)
+Planul complet, pas cu pas, e în `docs/plan-claudiu-interfata-in-repo.md` (înlocuiește pașii scurți din intrarea de mai jos). Pe scurt: P7 în Lovable (adresa API implicită pe localhost + `base` configurabil), export în `frontend/lovable-app/`, build comis (`dist/`), servit de FastAPI la `http://localhost:8000/app/`, test dintr-un clone curat. P7 e aprobat de Victor prin acest plan (~2–3 credite).
+Contract atins: nu
+
 ## 2026-11-29, @Claudiu: codul interfeței Lovable în repo, ca demo-ul să meargă dintr-un clone (cerere Victor) (Victor, B)
 Victor vrea ca oricine clonează repo-ul public să vadă **ultima interfață** (intro, 3 echipe, „Ce a înțeles AI-ul”, Tracking, Șterge, introducere de rapoarte), nu doar Planul B. Codul e doar în Lovable, pe contul tău (de pe contul lui Victor Lovable dă `project_not_found`).
 Pași pentru tine:
