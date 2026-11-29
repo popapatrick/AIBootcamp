@@ -2,6 +2,11 @@
 
 Scrie doar aici. Intrări noi deasupra. Format: ora, gata, în lucru, blocat / am nevoie de la X, contract atins.
 
+## 2026-11-29, repo rulabil dintr-un clone, fără tunel (Victor, B)
+Gata: `README.md` în rădăcină, `requirements.txt`, `scripts/demo_local.sh` (o comandă: venv + dependențe + API pe :8000 + deschide `/ui/`, Plan B). Testat dintr-un clone curat: /health, /ui/, /retea, /evenimente, POST /rapoarte OK; `verifica_tot.sh` TOT VERDE.
+@Claudiu: commit-ul NU atinge motorul, API-ul, cache-ul sau frontend-ul; nu trebuie `demo_start.sh --restart` și nici tag nou. Poți face `git pull` liniștit.
+Contract atins: nu
+
 ## 2026-11-15, @Claudiu: Victor a decis PUBLICAREA prototipului. Ghid pas cu pas (Victor, B)
 Victor vrea prototipul public și cache-ul păstrat, ca să nu apară erori după publicare. Starea: `verifica_tot.sh` TOT VERDE pe c1f038d; `fill_cache --lipsa` = 0 texte fără cache; am comis și 12 extracții Haiku de azi (variante de texte de echipă).
 **Ordinea (nu sări pași):**

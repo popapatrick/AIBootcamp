@@ -19,7 +19,7 @@ Scriptul creează `.venv`, instalează `requirements.txt`, pornește API-ul pe `
 - Harta rețelei de start și a elementelor adăugate de model, colorate pe 4 benzi de acuratețe.
 - Timeline cu evenimentele (rapoarte, apeluri, tracking echipe), cu jurnal și „de ce".
 - Trimiți rapoarte (Mentenanță, Investiții, Racordări) și vezi cum se aplică sau rămân predicții; căutare pe stradă cu indicii parțiale.
-- Tracking echipe: ture simulate, stâlpi confirmați sau presupuși.
+- Tracking echipe (prin API, `/tracking/*`): ture simulate, stâlpi confirmați sau presupuși.
 - Exemple gata de trimis: `GET /exemple?sursa=mentenanta`; texte de demo în `docs/demo-texte-live.md`.
 
 ## Ce merge fără cheie și ce nu
