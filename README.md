@@ -3,8 +3,6 @@
 Live demo: <https://ppc-gis-autosync.onrender.com/app/>
 (it runs on free hosting, so if nobody has opened it for a while the first load takes 30 to 60 seconds)
 
-On the live demo you can also paste or write your own report. Claude Haiku reads it and turns it into a structured event, which takes a few seconds; the panel "Ce a extras AI-ul" shows exactly what it understood. To keep costs bounded, each visitor gets 5 new reports per hour, the whole site gets 50 a day, and a report can be at most 3,000 characters. Past those limits, or if the AI call fails, the report goes through a simpler regex extractor instead, labelled "Regex (simplificat)".
-
 ![The network map after three months of simulated field reports](docs/img/map.jpg)
 
 ## The problem
@@ -33,6 +31,12 @@ All data is fictional: the network, the reports, the customers and the addresses
 
 We first looked at mapping the network from satellite images. At 10 m per pixel, a pole about 30 cm wide is a small fraction of a single pixel, many cables run underground, poles hide under trees, and on the day we checked, Bucharest was under clouds. Detecting poles in Google Street View would break Google's terms of use, and Mapillary has too few photos of these streets. Aerial or drone images could still become one more input, scored like any other.
 
+### How the AI step runs
+
+During the hackathon we ran the server on one of our laptops, logged in to Claude Code, and exposed it through a tunnel, so new reports went to Claude Haiku live without an API key. That setup only works while one of us keeps the laptop and the tunnel running. Anyone who clones the repo and has Claude Code logged in on their machine also gets live AI locally.
+
+The public demo runs without an API key, so keeping it online costs nothing. The example reports were extracted by Haiku ahead of time and are served from the cache, so they show the real AI result. A report you write yourself on the site goes through the regex extractor instead, labelled "Regex (simplificat)", which is less accurate than the model.
+
 ## The hackathon
 
 We built this on 14 and 15 November 2026 at the Innovation Labs AI Bootcamp, organized together with LSAC at the Faculty of Automatic Control and Computers (PRECIS building, Politehnica Bucharest). PPC set the challenge "A grid model that keeps itself up to date", and we had 24 hours to answer it. The project took 2nd place. The [pitch deck](https://claude.ai/artifact/EtE3z5nSFQvxN3HK7ukCVV) we presented is in Romanian.
@@ -59,7 +63,7 @@ bash scripts/demo_local.sh
 
 The script creates a virtual environment, installs [`requirements.txt`](requirements.txt), starts the server on port 8000 and opens <http://localhost:8000/app/>. To use another port, run `PORT=8010 bash scripts/demo_local.sh`. Press Ctrl+C to stop it.
 
-The example reports already have their AI extraction stored in [`data/cache/`](data/cache/), so they show the real AI result with no key. Locally there is no API key, so a report you write from scratch goes through the regex extractor. To get live AI on your own copy, set `ANTHROPIC_API_KEY` and `EXTRACT_ALLOW_API=1`; the same limits apply.
+The example reports already have their AI extraction stored in [`data/cache/`](data/cache/), so they show the real AI result with no key. A report you write from scratch goes through Claude Code if it is installed and logged in on your machine, otherwise through the regex extractor.
 
 To check that everything works:
 
@@ -69,7 +73,7 @@ bash scripts/verifica_tot.sh    # runs every smoke test; it should finish with "
 
 ### Deploy your own copy
 
-The repo includes a [`render.yaml`](render.yaml) blueprint. On [Render](https://render.com), choose New → Blueprint, paste this repository's URL and apply. It runs on the free plan and needs no secrets.
+The repo includes a [`render.yaml`](render.yaml) blueprint. On [Render](https://render.com), choose New → Blueprint, paste this repository's URL and apply. It runs on the free plan and works without any secrets; the `ANTHROPIC_API_KEY` variable is optional, and without it the copy runs the same way as the public demo.
 
 The model lives in memory and everyone who opens the site shares it, so a report one visitor sends is visible to all of them. The "Resetează demo" button on the landing page restores the starting state.
 
