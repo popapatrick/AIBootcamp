@@ -1,0 +1,128 @@
+import L from "leaflet";
+import { cleanup, render } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import ReteaMap from "@/components/ReteaMap";
+
+const svgSupport = L.Browser.svg;
+afterEach(() => { cleanup(); Object.defineProperty(L.Browser, "svg", { value: svgSupport, configurable: true }); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+describe("tablet prediction focus", () => {
+  it("uses API bbox focus and limits anchored result popups to three, expiring after 12 seconds", () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+    Object.defineProperty(L.Browser, "svg", { value: true, configurable: true });
+    vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true } as MediaQueryList);
+    const fit = vi.spyOn(L.Map.prototype, "fitBounds").mockImplementation(function (this: L.Map) { return this; });
+    const popup = vi.spyOn(L.Popup.prototype, "onAdd");
+    const data = { type: "FeatureCollection", features: [1, 2, 3, 4].map((n) => ({ type: "Feature", properties: { element_id: `N${n}` }, geometry: { type: "Point", coordinates: [26 + n * 0.01, 44] } })) };
+    render(<ReteaMap data={data} colorare="scor" selectedDate="2026-11-15" rezultatHarta={{ key: 1, data: "2026-11-15", focus: { bbox: [26, 44, 27, 45] }, ids: ["N1"], popups: [1, 2, 3, 4].map((n) => ({ id: `N${n}`, text: "API text", scor: 0.66, banda: "verde" })) }} />);
+    const bounds = fit.mock.calls.at(-1)?.[0];
+    if (!(bounds instanceof L.LatLngBounds)) throw new Error("No bbox focus");
+    expect(bounds.getSouthWest()).toEqual(L.latLng(44, 26)); expect(bounds.getNorthEast()).toEqual(L.latLng(45, 27));
+    vi.advanceTimersByTime(0); expect(popup).toHaveBeenCalledTimes(3);
+    vi.advanceTimersByTime(12000);
+    for (const [index, call] of popup.mock.calls.entries()) {
+      const map = call[0], instance = popup.mock.contexts[index];
+      if (!(instance instanceof L.Popup)) throw new Error("Missing popup");
+      expect(map.hasLayer(instance)).toBe(false);
+    }
+    cleanup(); vi.useRealTimers();
+  });
+  it("frames visible features only when requested, never again on a timeline snapshot", () => {
+    vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+    Object.defineProperty(L.Browser, "svg", { value: true, configurable: true });
+    const fit = vi.spyOn(L.Map.prototype, "fitBounds").mockImplementation(function (this: L.Map) { return this; });
+    const data = { type: "FeatureCollection", features: [{ type: "Feature", properties: { element_id: "A" }, geometry: { type: "Point", coordinates: [26, 44] } }] };
+    const props = { data, colorare: "scor" as const, selectedDate: "2026-11-15" };
+    const view = render(<ReteaMap {...props} fitAllKey={0} />);
+    fit.mockClear();
+    view.rerender(<ReteaMap {...props} fitAllKey={1} />);
+    expect(fit).toHaveBeenCalledTimes(1);
+    const bounds = fit.mock.calls[0]?.[0];
+    if (!(bounds instanceof L.LatLngBounds)) throw new Error("Visible network was not framed");
+    expect(bounds.contains([44, 26])).toBe(true);
+    fit.mockClear();
+    view.rerender(<ReteaMap {...props} data={{ ...data, features: [...data.features] }} selectedDate="2026-11-14" fitAllKey={1} />);
+    expect(fit).not.toHaveBeenCalled();
+  });
+  it("keeps event contours separate from normal symbols and changes only touched elements on the same date", () => {
+    vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+    Object.defineProperty(L.Browser, "svg", { value: true, configurable: true });
+    const layers = vi.spyOn(L.CircleMarker.prototype, "onAdd");
+    const data = { type: "FeatureCollection", features: ["A", "B"].map((element_id, i) => ({ type: "Feature", properties: { element_id, clasa: "important", nivel: "in_model" }, geometry: { type: "Point", coordinates: [26.06 + i * 0.01, 44.28] } })) };
+    const props = { data, colorare: "tip" as const, selectedDate: "2026-11-14", eventDate: "2026-11-14" };
+    const view = render(<ReteaMap {...props} touchedIds={["A"]} eventKey={1} />);
+    const symbols = layers.mock.contexts.filter((l) => l instanceof L.CircleMarker && l.options.pane === "network-nodes");
+    expect(symbols.length).toBe(2);
+    const contour = layers.mock.contexts.find((l) => l instanceof L.CircleMarker && l.options.pane === "network-event");
+    if (!(contour instanceof L.CircleMarker)) throw new Error("No touched contour");
+    expect(contour.getLatLng()).toEqual(L.latLng(44.28, 26.06));
+    expect(contour.options.weight).toBe(3);
+    view.rerender(<ReteaMap {...props} touchedIds={["B"]} eventKey={2} />);
+    const next = layers.mock.contexts.at(-1);
+    if (!(next instanceof L.CircleMarker)) throw new Error("No second touched contour");
+    expect(next.getLatLng()).toEqual(L.latLng(44.28, 26.07));
+    expect(layers.mock.contexts.filter((l) => l instanceof L.CircleMarker && l.options.pane === "network-nodes").length).toBe(2);
+  });
+  it("draws the prototype radius from the API and removes it when hidden or absent", () => {
+    vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+    Object.defineProperty(L.Browser, "svg", { value: true, configurable: true });
+    const circles = vi.spyOn(L.Circle.prototype, "onAdd");
+    const data = { type: "FeatureCollection", features: [], zona: { centru: { lat: 44.281738, lon: 26.064996 }, raza_m: 1800 } };
+    const props = { data, colorare: "tip" as const, selectedDate: "2026-11-14" };
+    const view = render(<ReteaMap {...props} />);
+    const circle = circles.mock.contexts[0];
+    if (!(circle instanceof L.Circle)) throw new Error("No prototype circle was drawn");
+    expect(circle.getLatLng()).toEqual(L.latLng(44.281738, 26.064996));
+    expect(circle.getRadius()).toBe(1800);
+    const map = circles.mock.calls[0]?.[0];
+    if (!map) throw new Error("No map owns the prototype circle");
+    expect(map.hasLayer(circle)).toBe(true);
+    view.rerender(<ReteaMap {...props} arataZona={false} />);
+    expect(map.hasLayer(circle)).toBe(false);
+    view.rerender(<ReteaMap {...props} data={{ type: "FeatureCollection", features: [] }} arataZona />);
+    expect(circles).toHaveBeenCalledTimes(1);
+  });
+  it("fits the simulated operator location and its precision circle", () => {
+    vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+    Object.defineProperty(L.Browser, "svg", { value: true, configurable: true });
+    const fit = vi.spyOn(L.Map.prototype, "fitBounds").mockImplementation(function (this: L.Map) { return this; });
+    const circleBounds = vi.spyOn(L.Circle.prototype, "getBounds");
+    const operator = { lat: 44.281738, lon: 26.064996, precizie_m: 85, zona: "Liviu Rebreanu" };
+    const props = { data: { type: "FeatureCollection", features: [] }, colorare: "tip" as const, selectedDate: "2026-11-14" };
+    const view = render(<ReteaMap {...props} overlay={{ operator, fitKey: 1 }} />);
+    const call = fit.mock.calls.at(-1);
+    if (!call) throw new Error("No operator focus occurred");
+    const bounds = call[0] instanceof L.LatLngBounds ? call[0] : L.latLngBounds(call[0]);
+    expect(circleBounds).toHaveBeenCalledTimes(1);
+    const circle = circleBounds.mock.contexts[0];
+    if (!(circle instanceof L.Circle)) throw new Error("No operator precision circle was drawn");
+    expect(circle.getRadius()).toBe(85);
+    const expected = circleBounds.mock.results[0]?.value as L.LatLngBounds;
+    expect(bounds.getSouthWest()).toEqual(expected.getSouthWest());
+    expect(bounds.getNorthEast()).toEqual(expected.getNorthEast());
+    expect(call[1]).toEqual({ padding: [60, 60], maxZoom: 18, animate: false });
+    view.rerender(<ReteaMap {...props} overlay={null} />);
+    const otherOperator = { ...operator, lat: 44.29 };
+    view.rerender(<ReteaMap {...props} overlay={{ operator: otherOperator, fitKey: 1 }} />);
+    expect(fit).toHaveBeenCalledTimes(2);
+    const next = fit.mock.calls.at(-1)?.[0];
+    if (!(next instanceof L.LatLngBounds)) throw new Error("Second operator was not focused");
+    expect(next.contains([44.29, 26.064996])).toBe(true);
+  });
+  it("fits both the predicted pole and all tablet route points", () => {
+    vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+    Object.defineProperty(L.Browser, "svg", { value: true, configurable: true });
+    const fit = vi.spyOn(L.Map.prototype, "fitBounds").mockImplementation(function (this: L.Map) { return this; });
+    const data = { type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "Point", coordinates: [26.064996, 44.281738] }, properties: { element_id: "STALP-PREZIS", nivel: "predictie", clasa: "important" } }] };
+    const overlay = { traseu: { puncte: [{ t: "2026-11-12T08:00:00", lat: 44.2765, lon: 26.0633 }, { t: "2026-11-12T09:00:00", lat: 44.291, lon: 26.081 }], selectat: null, editabil: false } };
+    render(<ReteaMap data={data} colorare="tip" selectedDate="2026-11-12" focusIds={["STALP-PREZIS"]} focusKey={1} overlay={overlay} />);
+    const call = fit.mock.calls.at(-1);
+    if (!call) throw new Error("No result focus occurred");
+    const bounds = call[0] instanceof L.LatLngBounds ? call[0] : L.latLngBounds(call[0]);
+    expect(bounds.getSouthWest()).toEqual(L.latLng(44.2765, 26.0633));
+    expect(bounds.getNorthEast()).toEqual(L.latLng(44.291, 26.081));
+    expect(bounds.contains([44.281738, 26.064996])).toBe(true);
+    expect(call[1]).toEqual({ padding: [45, 45], maxZoom: 18, animate: false });
+  });
+});

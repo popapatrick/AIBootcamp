@@ -1,0 +1,496 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-banner: var(--banner);
+  --color-banner-foreground: var(--banner-foreground);
+  --color-net-green: var(--net-green);
+  --color-net-yellow: var(--net-yellow);
+  --color-net-red: var(--net-red);
+  --color-net-violet: var(--net-violet);
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --kmz-casa: #2ca02c;
+  --kmz-important: #7f7f7f;
+  --kmz-origine: #ff7f0e;
+  --kmz-post: #111111;
+  --kmz-aerian: #1f5fbf;
+  --kmz-ramura: #17a2b8;
+  --kmz-subteran: #d62728;
+  --symbol-outline: #ffffff;
+  --status-recent: #2e7d32;
+  --status-static: #f9a825;
+  --status-conflict: #c62828;
+  --status-retired: #bdbdbd;
+  --radius: 0.375rem;
+  --banner: oklch(0.88 0.17 95);
+  --banner-foreground: oklch(0.2 0.03 80);
+  --net-green: oklch(0.62 0.17 145);
+  --net-yellow: oklch(0.8 0.16 85);
+  --net-red: oklch(0.58 0.22 27);
+  --net-violet: oklch(0.55 0.22 300);
+  --traseu: oklch(0.55 0.18 250);
+  --zona: oklch(0.75 0.17 65);
+  --net-score-gradient: linear-gradient(to right in srgb, var(--net-red), var(--net-yellow) 50%, var(--net-green));
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.35 0.08 230);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.43 0.025 257);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: var(--primary);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+.network-score-scale {
+  background: var(--net-score-gradient);
+}
+
+.legend-type { display: inline-block; width: 14px; height: 14px; flex-shrink: 0; background: var(--symbol-color); border: 1px solid var(--symbol-outline); }
+.legend-type.circle { border-radius: 50%; }
+.legend-type.line { height: 2px; width: 24px; border: 0; }
+.legend-casa { --symbol-color: var(--kmz-casa); }
+.legend-important { --symbol-color: var(--kmz-important); }
+.legend-origine { --symbol-color: var(--kmz-origine); }
+.legend-post { --symbol-color: var(--kmz-post); }
+.legend-aerian { --symbol-color: var(--kmz-aerian); }
+.legend-ramura { --symbol-color: var(--kmz-ramura); }
+.legend-subteran { --symbol-color: var(--kmz-subteran); }
+.legend-halo { width: 16px; height: 16px; display: inline-block; flex-shrink: 0; border: 3px solid var(--status-color); border-radius: 50%; opacity: 0.7; }
+.recent { --status-color: var(--status-recent); }
+.static { --status-color: var(--status-static); }
+.conflict { --status-color: var(--status-conflict); }
+.prediction { --status-color: var(--kmz-aerian); border-style: dashed; }
+.retired { --status-color: var(--status-retired); opacity: 0.4; }
+.network-post-icon { background: transparent; border: 0; }
+.network-post-symbol { display: block; width: 100%; height: 100%; background: var(--symbol-color); border: 1px solid var(--symbol-outline); opacity: var(--symbol-opacity); }
+.network-post-symbol.selected { outline: 4px solid var(--foreground); }
+.network-post-symbol.predicted { background: transparent; border: 2px dashed var(--symbol-color); }
+.network-post-halo { display: block; width: 100%; height: 100%; border: 3px solid var(--halo-color); opacity: 0.55; }
+.network-post-halo.predicted { border-style: dashed; }
+.network-tooltip { color: var(--foreground); background: var(--card); border-color: var(--border); }
+.change-badge { display: inline-block; border-radius: 4px; padding: 2px 6px; color: var(--change-color, var(--muted-foreground)); background: color-mix(in srgb, var(--change-color, var(--muted-foreground)) 12%, var(--card)); font-weight: 600; white-space: nowrap; }
+.change-adaugat, .change-actualizat { --change-color: var(--status-recent); }
+.change-predictie { --change-color: var(--net-violet); }
+.change-conflict, .change-de_verificat { --change-color: var(--status-conflict); }
+.change-neaplicat { --change-color: var(--status-static); }
+.change-retras, .change-scos_din_uz { --change-color: var(--muted-foreground); }
+.change-aplicat { --change-color: var(--status-recent); }
+.change-respins { --change-color: var(--status-rejected); }
+:root { --status-rejected: oklch(0.5 0.08 22); --scenario-calls: var(--kmz-subteran); }
+:root { --semn-albastru: oklch(0.43 0.14 250); --semn-portocaliu: oklch(0.43 0.09 60); }
+:root { --prototype-zone: var(--kmz-important); --prediction-weak: oklch(0.43 0.12 55); }
+.dark { --prototype-zone: var(--status-retired); --prediction-weak: oklch(0.78 0.15 60); }
+.network-post-symbol.dotted { border: 2px dashed var(--symbol-color); }
+.semn-extractie { display: inline-block; border-radius: 4px; padding: 1px 6px; font-weight: 600; white-space: nowrap; color: var(--semn-color, var(--muted-foreground)); background: color-mix(in srgb, var(--semn-color, var(--muted-foreground)) 14%, var(--card)); }
+.semn-ai-cache { --semn-color: var(--semn-albastru); }
+.semn-ai-api { --semn-color: var(--net-violet); }
+.semn-regex { --semn-color: var(--semn-portocaliu); }
+.semn-predictie-slaba { --semn-color: var(--prediction-weak); }
+.scenario-band { --band-color: var(--primary); min-width: 0; }
+.scenario-racordare { --band-color: var(--kmz-ramura); }
+.scenario-demontat { --band-color: var(--muted-foreground); }
+.scenario-val_apeluri { --band-color: var(--scenario-calls); }
+.scenario-mutare_fire { --band-color: var(--kmz-origine); }
+.scenario-decizie_om { --band-color: var(--status-recent); }
+.scenario-band h3 { color: var(--band-color); }
+.timeline-band-axis { position: relative; height: 28px; margin: 0 12px; }
+.timeline-band-axis::before { content: ""; position: absolute; top: 13px; height: 2px; width: 100%; background: color-mix(in srgb, var(--band-color) 40%, var(--card)); }
+.timeline-marker { position: absolute; top: 3px; transform: translateX(-50%); width: 22px; height: 22px; font-size: 10px; border-radius: 50%; background: var(--card); color: var(--band-color); border: 1px solid var(--band-color); padding: 0; }
+.timeline-marker.past { background: var(--band-color); color: var(--symbol-outline); }
+.network-human-label { color: var(--status-recent); font: 600 10px var(--font-sans); white-space: nowrap; background: var(--card); border-radius: 2px; padding: 0 2px; width: max-content; }
+.network-retired-label { color: var(--muted-foreground); font: 10px var(--font-sans); white-space: nowrap; background: var(--card); text-decoration: line-through; }
+.network-retired-cross { color: var(--foreground); font-size: 18px; opacity: 0.65; }
+.network-post-symbol.retired { background: var(--status-retired); }
+.network-post-symbol.retired::after { content: ""; display: block; width: 140%; height: 1px; background: var(--foreground); transform: rotate(-45deg); transform-origin: 40% 50%; margin-top: 50%; }
+@keyframes network-pulse { 0%, 100% { opacity: 0.9; } 45% { opacity: 0.3; } }
+.network-transition-pulse { animation: network-pulse 700ms ease-in-out 2; }
+@media (prefers-reduced-motion: reduce) { .network-transition-pulse { animation: none; } }
+
+/* Moduri de acțiune pe hartă (C5-C7) */
+.map-crosshair.leaflet-container, .map-crosshair .leaflet-interactive { cursor: crosshair !important; }
+.overlay-punct { width: 10px; height: 10px; border-radius: 9999px; background: var(--traseu); border: 2px solid var(--card); }
+.overlay-punct.selectat { background: var(--foreground); transform: scale(1.5); }
+.overlay-stea { font-size: 28px; line-height: 28px; color: var(--zona); text-shadow: 0 0 3px var(--foreground); text-align: center; }
+.overlay-operator-pin { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--net-violet); color: var(--symbol-outline); border: 2px solid var(--symbol-outline); box-shadow: 0 1px 4px color-mix(in srgb, var(--foreground) 25%, transparent); font-size: 14px; }
+.overlay-pulse { animation: overlay-pulse 1s ease-out 3; transform-origin: center; transform-box: fill-box; }
+@keyframes overlay-pulse { 0% { opacity: 1; transform: scale(0.6); } 100% { opacity: 0; transform: scale(2); } }
+
+/* Timeline vertical: no active state is passed through the card tree. */
+.event-sidebar { display: flex; flex-direction: column; min-height: 0; width: 352px; flex-shrink: 0; }
+.event-scroll { position: relative; min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 50%; padding: 0 8px; }
+.event-scroll::before, .event-scroll::after { content: ""; display: block; height: var(--event-edge-space, 8px); min-height: 8px; }
+.event-entry { margin: 8px 0; border: 1px solid var(--border); border-radius: 6px; background: var(--card); }
+.event-entry.activ { background: var(--accent); border-color: var(--primary); box-shadow: inset 3px 0 0 var(--primary); }
+.event-entry-button { display: flex; height: auto; width: 100%; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 12px 0; white-space: normal; text-align: left; background: transparent; }
+.event-type { --change-color: var(--band-color, var(--muted-foreground)); }
+.event-decision-adaugat { --change-color: var(--status-recent); }
+.event-decision-predictie { --change-color: var(--semn-albastru); border: 1px dashed var(--semn-albastru); }
+.event-decision-de_verificat { --change-color: var(--status-static); }
+.event-decision-neaplicat { --change-color: var(--muted-foreground); }
+.event-error { --change-color: var(--destructive); }
+.event-map-pulse { animation: network-pulse 650ms ease-in-out 2; }
+.event-post-outline { display: block; width: 100%; height: 100%; border: 3px solid var(--zona); }
+@media (max-width: 767px) {
+  .event-sidebar { width: 44%; }
+  .event-entry-button { padding: 8px 6px 0; }
+  .event-scroll { padding-inline: 4px; }
+  .event-entry .change-badge { white-space: normal; font-size: 10px; }
+  .event-map-container { overflow: hidden; }
+  .event-map-container .map-color-controls { right: 8px; left: 50px; gap: 2px; }
+  .event-map-container .map-status { top: 142px; left: 8px; right: 8px; font-size: 10px; padding: 4px 6px; }
+  .event-map-container > div:has(> [aria-label="Acțiuni pe hartă"]) { top: 190px; right: 8px; max-width: calc(100% - 16px); }
+  .event-map-container .network-legend { max-height: 25%; max-width: calc(100% - 24px); }
+}
+@media (prefers-reduced-motion: reduce) { .event-map-pulse { animation: none; } }
+
+/* GIS workspace: API-derived bands are injected only as data-backed custom properties. */
+:root { --gis-neutral: #9ca3af; --gis-retired: #6b7280; --human-check: #166534; --human-check-foreground: #ffffff; --status-static-text: oklch(0.4 0.07 85); }
+.gis-workspace { font-size: 14px; }
+.gis-workspace .text-xs, .gis-workspace .text-\[11px\], .gis-workspace .text-\[10px\], .gis-workspace .event-entry .change-badge, .gis-workspace .text-\[11px\] { font-size: 14px; }
+.gis-workspace button { min-height: 32px; min-width: 32px; }
+.gis-workspace button[data-slot="button"] { font-size: 14px; }
+.gis-workspace :is(button, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.gis-workspace input::placeholder, .gis-workspace textarea::placeholder { color: var(--muted-foreground); }
+.gis-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); background: var(--card); padding: 8px 12px; }
+.gis-search { display: flex; flex: 1; min-width: 200px; max-width: 400px; align-items: center; gap: 8px; }
+.gis-search input { width: 100%; min-width: 0; height: 36px; border: 1px solid var(--input); border-radius: 4px; padding: 6px 10px; background: var(--background); }
+.gis-layers { width: 228px; flex-shrink: 0; overflow-y: auto; border-right: 1px solid var(--border); background: var(--card); }
+.gis-layers.collapsed { width: 136px; }
+.gis-layer-row { display: flex; min-height: 36px; align-items: center; gap: 8px; cursor: pointer; }
+.gis-layer-row button { min-width: 32px; min-height: 32px; }
+.gis-legend-row { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.gis-legend-square, .gis-band-swatch { display: inline-block; flex-shrink: 0; width: 16px; height: 16px; background: var(--legend-color, var(--gis-neutral)); border: 1px solid var(--foreground); }
+.gis-legend-line { width: 28px; flex-shrink: 0; border-top: 3px solid var(--legend-color, var(--gis-neutral)); }
+.gis-legend-line.dashed { border-top-style: dashed; }
+.gis-map-column { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.gis-map { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.gis-map-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; border-top: 1px solid var(--border); background: var(--card); padding: 6px 12px; color: var(--foreground); min-height: 36px; font-size: 14px; }
+.gis-identification { width: 352px; flex-shrink: 0; min-height: 0; overflow-y: auto; border-left: 1px solid var(--border); background: var(--card); }
+.gis-identification { display: flex; flex-direction: column; overflow: hidden; }
+.gis-identification > .gis-panel-heading { flex-shrink: 0; }
+.gis-identification > .space-y-4 { min-height: 0; flex: 1; overflow-y: auto; }
+.gis-identification-actions { flex-shrink: 0; padding: 12px 16px; border-top: 1px solid var(--border); background: var(--card); }
+.gis-panel-heading { display: flex; align-items: center; justify-content: space-between; min-height: 44px; position: sticky; top: 0; z-index: 1; padding: 4px 12px; border-bottom: 1px solid var(--border); background: var(--card); }
+.gis-identify-table { width: 100%; table-layout: fixed; }
+.gis-identify-table th, .gis-identify-table td { text-align: left; vertical-align: top; padding: 8px 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; font-size: 14px; }
+.gis-identify-table th { width: 44%; font-weight: 500; color: var(--muted-foreground); padding-right: 12px; }
+.gis-accuracy { height: 9px; width: 100%; background: var(--muted); margin: 4px 0 8px; }
+.gis-accuracy span { display: block; height: 100%; width: var(--accuracy-width); background: var(--accuracy-color, var(--gis-neutral)); }
+.human-check { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 4px; border-radius: 50%; background: var(--human-check); color: var(--human-check-foreground); font: 700 14px var(--font-sans); }
+.network-verified-icon { background: transparent; border: 0; pointer-events: none; }
+.network-verified-icon .human-check { margin: 0; }
+.gis-scale.leaflet-control { margin: 0 12px 6px; }
+.gis-scale-host .leaflet-control { margin: 0; float: none; }
+.gis-scale-host .leaflet-control-scale-line { font-size: 14px; color: var(--foreground); border-color: var(--foreground); background: var(--card); }
+.gis-basemap-gray .leaflet-tile-pane { filter: grayscale(1) brightness(1.08); }
+.gis-workspace .leaflet-control-attribution { font-size: 14px; }
+.gis-workspace .gis-map-status { align-items: center; }
+.gis-workspace .change-badge, .gis-workspace .semn-extractie { color: var(--foreground); }
+.gis-workspace .change-badge { border-left: 3px solid var(--change-color, var(--muted-foreground)); }
+.gis-workspace .semn-extractie { border-left: 3px solid var(--semn-color, var(--muted-foreground)); }
+.leaflet-container .leaflet-control-scale-line { font-size: 14px; color: var(--foreground); border-color: var(--foreground); background: var(--card); }
+.leaflet-control-attribution { color: var(--foreground); background: var(--card); font-size: 14px; }
+.leaflet-control-attribution a { color: var(--primary); }
+.leaflet-bar a { min-width: 32px; min-height: 32px; }
+.network-tooltip { font-size: 14px; line-height: 1.6; }
+.event-decision-de_verificat { --change-color: var(--status-static-text); }
+.event-entry .change-badge { white-space: normal; }
+.event-decision-adaugat, .change-aplicat { --change-color: var(--human-check); }
+.gis-workspace .text-net-green { color: var(--human-check); }
+.gis-workspace .text-net-red { color: var(--destructive); }
+@media (max-width: 1200px) {
+  .gis-identification { position: absolute; inset: 0 352px 0 auto; z-index: 1100; box-shadow: -4px 0 12px color-mix(in srgb, var(--foreground) 10%, transparent); }
+}
+@media (max-width: 767px) {
+  .gis-toolbar { padding: 6px 8px; }
+  .gis-search { min-width: 100%; max-width: none; }
+  .gis-layers { position: absolute; inset: 0 auto 36px 0; z-index: 1050; width: 228px; box-shadow: 2px 0 8px color-mix(in srgb, var(--foreground) 15%, transparent); }
+  .gis-layers.collapsed { inset: 4px auto auto 48px; width: 136px; border: 1px solid var(--border); border-radius: 4px; }
+  .gis-layers.collapsed > section { display: none; }
+  .gis-identification { inset: 0; width: 100%; }
+  .gis-map-status { padding: 6px; }
+  .gis-workspace .event-sidebar { width: 44%; }
+  .gis-workspace .event-entry .change-badge { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gis-workspace *, .leaflet-container * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+:root { --intro-overlay: oklch(0.19 0.02 145 / 82%); --intro-foreground: oklch(0.99 0 0); --intro-muted: oklch(0.96 0.01 145); --intro-shadow: 0 2px 12px oklch(0.2 0.02 145 / 8%); }
+.intro-page { font-size: 16px; background: var(--background); color: var(--foreground); }
+.intro-page :is(a, button, [tabindex]):focus-visible, .intro-confirm :is(a, button):focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+.intro-page button, .intro-page a { min-width: 32px; min-height: 32px; font-size: 14px; }
+.intro-hero { position: relative; min-height: 390px; display: flex; align-items: center; overflow: hidden; }
+.intro-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.intro-hero::after { content: ""; position: absolute; inset: 0; background: var(--intro-overlay); }
+.intro-hero-content { position: relative; z-index: 1; max-width: 1120px; width: 100%; margin: auto; padding: 64px 32px; color: var(--intro-foreground); }
+.intro-hero h1 { max-width: 800px; font: 600 44px/1.15 var(--font-display); margin: 0 0 24px; }
+.intro-hero p { max-width: 760px; font-size: 18px; line-height: 1.6; color: var(--intro-muted); }
+.intro-section { max-width: 1120px; margin: auto; padding: 32px; }
+.intro-section h2 { font: 600 24px/1.3 var(--font-display); margin-bottom: 24px; }
+.intro-section h3 { font: 600 19px/1.4 var(--font-display); margin: 18px 0 10px; }
+.intro-section p { line-height: 1.6; }
+.intro-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.intro-step { border: 1px solid var(--border); border-radius: 6px; padding: 24px; background: var(--card); }
+.intro-examples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.intro-example { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--border); border-radius: 6px; padding: 20px; background: var(--card); }
+.intro-example p { flex: 1; margin-bottom: 24px; overflow-wrap: anywhere; }
+.intro-example a { font-size: 14px; min-height: 36px; white-space: normal; }
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.intro-confirm { max-width: min(480px, calc(100% - 32px)); }
+.intro-confirm[data-state] { font-size: 16px; }
+.presentation-panels { display: flex; flex: 0 1 auto; min-height: 0; max-height: 57%; gap: 0; border-bottom: 1px solid var(--border); background: var(--card); }
+.presentation-panels:empty { display: none; }
+.team-panel, .standard-panel { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; background: var(--card); }
+.standard-panel { border-left: 1px solid var(--border); }
+.presentation-panels .gis-panel-heading h2 { overflow-wrap: anywhere; }
+.standard-section { border-top: 1px solid var(--border); padding-top: 12px; }
+.standard-section h3 { font-weight: 600; margin-bottom: 8px; }
+.standard-section td, .standard-section th { overflow-wrap: anywhere; }
+.standard-method { display: inline-block; padding: 4px 8px; background: var(--muted); color: var(--foreground); border-radius: 4px; font-size: 14px; }
+.field-badge { display: inline-block; padding: 2px 5px; font-size: 14px; border-radius: 3px; white-space: nowrap; }
+.field-text { color: var(--human-check); background: color-mix(in srgb, var(--human-check) 8%, var(--card)); }
+.field-dedus { color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, var(--card)); }
+.field-lipsa { color: var(--foreground); background: var(--muted); }
+.team-example { width: 100%; height: auto; display: flex; flex-direction: column; align-items: flex-start; text-align: left; white-space: normal; padding: 10px; border: 1px solid var(--border); }
+.report-progress { display: flex; align-items: center; gap: 6px; padding: 6px; }
+.report-progress.active { border-left: 3px solid var(--primary); font-weight: 600; background: var(--accent); }
+.result-map-pulse { animation: network-pulse 650ms ease-in-out 3; }
+.network-result-popup { font-size: 14px; color: var(--foreground); }
+.network-result-popup .leaflet-popup-content-wrapper { background: var(--card); color: var(--foreground); }
+@media (max-width: 900px) { .intro-examples { grid-template-columns: repeat(2, minmax(0, 1fr)); } .intro-steps { gap: 12px; } .intro-step { padding: 16px; } }
+@media (max-width: 767px) {
+  .intro-hero { min-height: 380px; }
+  .intro-hero-content { padding: 36px 20px; }
+  .intro-hero h1 { font-size: 30px; }
+  .intro-hero p { font-size: 16px; }
+  .intro-section { padding: 28px 20px; }
+  .intro-steps, .intro-examples { grid-template-columns: 1fr; }
+  .presentation-panels { position: absolute; inset: auto 0 36px 0; z-index: 1060; flex-direction: column; height: 68%; max-height: 68%; border-top: 1px solid var(--border); }
+  .standard-panel, .team-panel { flex: 1 1 200px; }
+  .standard-panel table, .standard-panel tbody, .standard-panel tr { display: block; }
+  .standard-panel th, .standard-panel td { display: block; padding: 3px 0; }
+  .standard-panel .gis-panel-heading { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .intro-page *, .result-map-pulse { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* The timeline owns a full-width band; the map's scale and coordinates remain below it. */
+.horizontal-timeline { position: relative; flex-shrink: 0; border-top: 1px solid var(--border); background: var(--card); font-size: 14px; }
+.timeline-heading { display: flex; align-items: center; gap: 16px; padding: 4px 12px; min-height: 44px; }
+.timeline-scroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; height: 100px; }
+.timeline-track { position: relative; height: 82px; min-width: 100%; }
+.timeline-rule { position: absolute; left: 24px; right: 24px; top: 31px; height: 2px; background: var(--muted-foreground); }
+.horizontal-timeline .timeline-point { position: absolute; top: 14px; width: 36px; height: 36px; padding: 0; background: var(--card); border-radius: 4px; }
+.timeline-point.active { outline: 2px solid var(--primary); outline-offset: 2px; background: var(--accent); }
+.timeline-shape { display: grid; place-items: center; width: 16px; height: 16px; border: 1px solid var(--foreground); background: var(--event-color, var(--gis-neutral)); border-radius: 50%; }
+.effect-scos { border-radius: 0; }
+.effect-mutat { border-radius: 0; transform: rotate(45deg); width: 14px; height: 14px; }
+.effect-scor_sus { border-radius: 0; clip-path: polygon(50% 0,100% 100%,0 100%); }
+.effect-scor_jos { border-radius: 0; clip-path: polygon(0 0,100% 0,50% 100%); }
+.effect-verificat_om { color: var(--foreground); font-weight: 700; width: 20px; height: 20px; background: var(--card); box-shadow: inset 0 0 0 3px var(--event-color, var(--gis-neutral)); }
+.timeline-month { position: absolute; top: 60px; color: var(--foreground); }
+.timeline-month::before { position: absolute; content: ""; height: 12px; width: 1px; background: var(--muted-foreground); top: -16px; }
+.timeline-now { position: absolute; top: 0; white-space: nowrap; color: var(--muted-foreground); }
+.event-sheet { position: absolute; bottom: 0; right: 12px; width: 440px; max-width: calc(100% - 24px); max-height: 55%; overflow-y: auto; z-index: 1065; border: 1px solid var(--border); border-radius: 6px 6px 0 0; background: var(--card); box-shadow: var(--intro-shadow); }
+.event-sheet h2 { font-weight: 600; overflow-wrap: anywhere; }
+.event-sheet-body { padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.event-report { white-space: pre-wrap; overflow-wrap: anywhere; }
+.clamp-three { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.event-sheet-section { border-top: 1px solid var(--border); padding: 10px 0; }
+.event-sheet-section h3 { font-weight: 600; margin-bottom: 6px; }
+.event-sheet-section p { margin-block: 4px; overflow-wrap: anywhere; }
+.event-score-change { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.event-band { display: inline-flex; align-items: center; gap: 5px; }
+.event-band-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--foreground); }
+.timeline-list { position: absolute; bottom: 100%; right: 0; z-index: 1150; width: 352px; max-width: 100%; height: min(65dvh, 700px); display: flex; flex-direction: column; border: 1px solid var(--border); background: var(--card); }
+.timeline-list .event-sidebar { width: 100%; flex: 1; min-height: 0; }
+.timeline-list .event-scroll { padding-block: 8px; scroll-padding-block: 8px; }
+.timeline-list .event-scroll::before, .timeline-list .event-scroll::after { display: none; }
+.analysis-label { background: transparent; pointer-events: none; }
+.analysis-label span { display: block; width: max-content; max-width: 240px; padding: 2px 6px; background: var(--card); color: var(--foreground); border: 1px solid var(--border); border-radius: 3px; font: 14px/1.4 var(--font-sans); }
+.gis-workspace .gis-identification { right: 0; }
+@media (max-width: 767px) {
+  .timeline-heading { padding-inline: 8px; gap: 8px; }
+  .timeline-range { display: none; }
+  .event-sheet { left: 8px; right: 8px; width: auto; max-width: none; max-height: 65%; }
+  .horizontal-timeline .timeline-list .event-sidebar { width: 100%; }
+}
+
+/* Tracking symbols describe stop types; network/score dots still use API bands. */
+:root { --tracking-confirmed: var(--human-check); --tracking-unclear: var(--gis-neutral); --dialog-backdrop: color-mix(in srgb, var(--foreground) 65%, transparent); }
+.tracking-panel { flex-shrink: 0; width: 280px; min-height: 0; overflow-y: auto; border-right: 1px solid var(--border); background: var(--card); }
+.tracking-input { display: block; width: 100%; min-width: 0; border: 1px solid var(--input); border-radius: 4px; padding: 8px; background: var(--background); color: var(--foreground); font-size: 14px; }
+.tracking-progress { appearance: none; accent-color: var(--traseu); height: 8px; border: 0; background: var(--muted); }
+.tracking-progress::-webkit-progress-bar { background: var(--muted); }
+.tracking-progress::-webkit-progress-value { background: var(--traseu); }
+.tracking-progress::-moz-progress-bar { background: var(--traseu); }
+.tracking-result { flex-shrink: 0; max-height: 26%; overflow-y: auto; border-top: 1px solid var(--border); padding: 12px; background: var(--card); }
+.tracking-counts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 8px 0; }
+.tracking-counts strong { font-size: 18px; }
+.tracking-confirmed { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.tracking-confirmed-row { height: auto; min-height: 36px; white-space: normal; text-align: left; padding: 6px; }
+.tracking-band-dot { background: var(--tracking-band, var(--gis-neutral)); }
+.tracking-stop { background: transparent; border: 0; display: grid; place-items: center; }
+.tracking-stop-symbol { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--gis-retired); }
+.stop-validare { width: 28px; height: 28px; background: var(--tracking-confirmed); border: 2px solid var(--symbol-outline); }
+.stop-stalp_presupus { width: 28px; height: 28px; background: transparent; border: 3px dashed var(--zona); }
+.stop-neclara { background: var(--tracking-unclear); border: 1px solid var(--gis-retired); }
+.tracking-stop:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.tracking-tablet, .tracking-start { background: transparent; border: 0; }
+.tracking-tablet span { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--traseu); border: 2px solid var(--symbol-outline); }
+.tracking-start span { display: block; width: 14px; height: 14px; background: var(--traseu); border: 2px solid var(--symbol-outline); }
+.tracking-band-transition { display: inline-block; color: var(--tracking-after); animation: tracking-band-change 700ms ease-out; }
+@keyframes tracking-band-change { from { color: var(--tracking-before); transform: scale(1.4); } to { color: var(--tracking-after); transform: scale(1); } }
+.deletion-overlay { z-index: 4000; background: var(--dialog-backdrop); }
+.deletion-dialog { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4001; width: min(480px, calc(100% - 32px)); display: grid; gap: 16px; padding: 24px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--foreground); font-size: 14px; box-shadow: var(--intro-shadow); }
+.deletion-dialog :is(button, textarea):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (max-width: 767px) {
+  .gis-workspace > header nav { flex-wrap: wrap; }
+  .tracking-panel { position: absolute; left: 0; bottom: 0; z-index: 1060; width: min(280px, 70%); max-height: 62%; border-top: 1px solid var(--border); }
+  .tracking-panel > .gis-panel-heading { position: sticky; }
+  .tracking-result { max-height: 28%; }
+}
+@media (prefers-reduced-motion: reduce) { .tracking-band-transition { animation: none; } }

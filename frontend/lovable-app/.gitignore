@@ -1,0 +1,13 @@
+node_modules/
+.env*
+dist-ssr
+.output
+.vinxi
+.tanstack/**
+.nitro
+*.local
+*.log
+.wrangler/
+.dev.vars
+.DS_Store
+.output/
