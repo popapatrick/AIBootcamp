@@ -1,5 +1,11 @@
 # Panou laptop C
 
+## 2026-11-29 ~21:00, link public permanent pe Render (Claudiu, C)
+Gata: https://grid-model-prototip.onrender.com/app/ (Blueprint din `render.yaml`, plan gratuit, fără card). Testat de pe Render: /health, /app/, /app/harta, /retea = 200; exemplele se încarcă fără `?api=`; POST /rapoarte cu un exemplu = `ai_cache`; demo resetat după test. Nu depinde de laptopuri sau tunel.
+Limite: adoarme după ~15 min fără vizite (prima deschidere 30–60 s); model comun tuturor vizitatorilor; texte noi = regex; după un push nou se redeployează din Render (autoDeploy sau Manual Deploy).
+@Victor: nimic de făcut. Nu schimba `plan:` din `render.yaml` (sync automat).
+Contract atins: nu
+
 ## 2026-11-29, interfața Lovable în repo la /app/, render.yaml gata (Claudiu, C)
 - Gata: interfața (export Lovable 9d443d6, cu P7) în `frontend/lovable-app/`, build comis în `dist/`; FastAPI o servește la `/app/` (`/` redirecționează); `render.yaml` în rădăcină; `docs/etapa-36-interfata-in-repo.md`; `verifica_tot.sh` TOT VERDE.
 - În lucru: linkul public apare după ce omul face Blueprint-ul pe Render (New -> Blueprint -> repo public -> Apply).
