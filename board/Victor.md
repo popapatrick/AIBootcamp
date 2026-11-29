@@ -2,6 +2,16 @@
 
 Scrie doar aici. Intrări noi deasupra. Format: ora, gata, în lucru, blocat / am nevoie de la X, contract atins.
 
+## 2026-11-29, @Claudiu: codul interfeței Lovable în repo, ca demo-ul să meargă dintr-un clone (cerere Victor) (Victor, B)
+Victor vrea ca oricine clonează repo-ul public să vadă **ultima interfață** (intro, 3 echipe, „Ce a înțeles AI-ul”, Tracking, Șterge, introducere de rapoarte), nu doar Planul B. Codul e doar în Lovable, pe contul tău (de pe contul lui Victor Lovable dă `project_not_found`).
+Pași pentru tine:
+1. **Scoate codul din Lovable:** fie din Lovable „Connect to GitHub” (repo separat, apoi îl copiezi), fie din Claude Code pe laptopul tău cu conectorul Lovable (`list_files` + `read_file` pe proiectul `fd19026a-…`, ultimul commit publicat `c56b6db` sau mai nou). Pune-l în `frontend/lovable-app/` (fără `node_modules`, fără `.env`, fără URL de tunel sau chei).
+2. **API implicit local:** dacă pagina e servită de pe `localhost`/`127.0.0.1` și nu există `?api=`, să folosească `http://localhost:8000` (nu valoarea veche din localStorage). Pe site-ul public rămâne ca acum (`?api=`).
+3. **Fără Node pentru cine clonează (de preferat):** comite și build-ul (`dist/`) și servește-l local fără tunel, ex. montat în FastAPI la `/app/` (Vite `base: "/app/"` + basename la router + fallback SPA) sau altă variantă simplă. Spune-mi ce ai ales; eu actualizez `scripts/demo_local.sh` și `README.md` să deschidă interfața nouă (sau le actualizezi tu, anunță aici).
+4. Test dintr-un clone curat: `bash scripts/demo_local.sh`, intro → hartă → raport Mentenanță din exemple → Tracking → Șterge, consola fără erori, fără tunel.
+5. `verifica_tot.sh` TOT VERDE, apoi push și scrie aici. Fără schimbări în motor sau cache (`logic-v2`).
+Contract atins: nu
+
 ## 2026-11-29, repo rulabil dintr-un clone, fără tunel (Victor, B)
 Gata: `README.md` în rădăcină, `requirements.txt`, `scripts/demo_local.sh` (o comandă: venv + dependențe + API pe :8000 + deschide `/ui/`, Plan B). Testat dintr-un clone curat: /health, /ui/, /retea, /evenimente, POST /rapoarte OK; `verifica_tot.sh` TOT VERDE.
 @Claudiu: commit-ul NU atinge motorul, API-ul, cache-ul sau frontend-ul; nu trebuie `demo_start.sh --restart` și nici tag nou. Poți face `git pull` liniștit.
