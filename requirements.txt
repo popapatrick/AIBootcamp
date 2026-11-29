@@ -1,0 +1,9 @@
+# Dependențe directe ale backend/ și scripts/ (versiuni testate; date FICTIVE, fără cheie API)
+fastapi==0.162.7
+uvicorn==0.54.0
+pydantic==2.14.3
+PyYAML==6.0.3
+jsonschema==4.26.0
+python-dotenv==1.2.4
+# TestClient (smoke teste) cere httpx
+httpx==0.28.1
