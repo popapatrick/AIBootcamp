@@ -1,4 +1,5 @@
 # Dependențe directe ale backend/ și scripts/ (versiuni testate; date FICTIVE, fără cheie API)
+# anthropic: doar pentru AI live pe Render (EXTRACT_ALLOW_API=1 + ANTHROPIC_API_KEY din dashboard); local nu se folosește
 fastapi==0.162.7
 uvicorn==0.54.0
 pydantic==2.14.3
@@ -7,3 +8,4 @@ jsonschema==4.26.0
 python-dotenv==1.2.4
 # TestClient (smoke teste) cere httpx
 httpx==0.28.1
+anthropic==2.8.0

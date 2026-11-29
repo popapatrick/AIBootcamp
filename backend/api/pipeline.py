@@ -15,7 +15,7 @@ from datetime import date
 
 import yaml
 
-from backend.api import prezentare, sources
+from backend.api import limite_ai, prezentare, sources
 from backend.racordare import LocalizareEroare, locatie_operator_demo
 
 
@@ -191,11 +191,12 @@ def locatie_operator(text: str, lat: float | None = None, lon: float | None = No
 
 
 def proceseaza(text: str, sursa: str, data: str | None = None, locatie: dict | None = None,
-               locatie_operator: dict | None = None) -> dict:
+               locatie_operator: dict | None = None, ip: str | None = None) -> dict:
     """Rulează pipeline-ul pe un raport nou; întoarce StepTrace.
 
     Câmpurile sesiunii 3 produse de motor (`detalii.geocodare`, `trace_sursa`, `origine`, `predictie.slaba/treapta`,
     `eronat_prototip`, `adresa_structurata`) trec neatinse; dacă Event-ul are `detalii.geocodare`, se adaugă pasul „geocodare".
+    `ip` (clientul) intră doar în limitele AI live (`limite_ai`); text nou peste limite -> regex.
     `locatie_operator` {lat, lon, precizie_m, simulata} (poziție simulată) intră în `detalii.locatie_operator`.
     `locatie` {lat, lon} (clic pe hartă, doar pentru teste) intră în `detalii.locatie`/`detalii.centru` și completează
     `referinta.coordonate` doar dacă extracția nu a găsit coordonate. Răspunsul are mereu `schimbari` (listă; goală
@@ -217,6 +218,14 @@ def proceseaza(text: str, sursa: str, data: str | None = None, locatie: dict | N
                 else:  # extract_event cere dată: folosim data primirii raportului
                     data_ext = data_demo()
                     data_primirii = True
+            if not sources.cache_hit(text, sursa, data_ext):
+                try:
+                    from backend.extract import cli_ai
+                    cli_ok = cli_ai.stare()["ok"]
+                except Exception:
+                    cli_ok = False
+                if not cli_ok:
+                    limite_ai.poarta(ip, text)   # ridică Refuz (CacheMiss) dacă API-ul nu e permis
             try:   # metoda_cod vine de la extracție: ai_cache | ai_cli (Claude Code din abonament) | ai_api
                 from backend.extract import extract_event_cu_metoda
                 ev, cod = extract_event_cu_metoda(text, sursa, data_ext)
@@ -235,10 +244,10 @@ def proceseaza(text: str, sursa: str, data: str | None = None, locatie: dict | N
                 lipsa = ev.setdefault("campuri_lipsa", [])
                 if not any(str(x).startswith("data (") for x in lipsa):
                     lipsa.append("data (folosită data primirii raportului)")
-        except CacheMiss:  # text nou, fără cache și fără API permis
+        except CacheMiss as e:  # text nou, fără cache și fără API permis
             ev = extract_stub(text, sursa, data)
             metoda_ext = "stub_regex (text nou, fără cache)"
-            motiv = "text nou, fără cache: extracție simplificată (regex)"
+            motiv = getattr(e, "motiv", None) or "text nou, fără cache: extracție simplificată (regex)"
             ev["metoda_extractie"] = metoda_ext
             cod = "regex"
         except Exception as e:  # cheie lipsă, rețea, ValueError: demo-ul nu pică

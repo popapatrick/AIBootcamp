@@ -10,3 +10,14 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
+      # AI live (Haiku) doar pentru texte noi, cu limite; cheia se pune în dashboard Render, NU aici
+      - key: EXTRACT_ALLOW_API
+        value: "1"
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: AI_LIVE_MAX_CARACTERE
+        value: "3000"
+      - key: AI_LIVE_PE_ORA_IP
+        value: "5"
+      - key: AI_LIVE_PE_ZI
+        value: "50"

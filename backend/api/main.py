@@ -14,13 +14,13 @@ from datetime import date as _date
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from backend.api import pipeline, prezentare, sources
+from backend.api import limite_ai, pipeline, prezentare, sources
 
 app = FastAPI(title="Grid model API (prototip, date fictive)", version="0.1.0")
 
@@ -70,13 +70,14 @@ def health() -> dict:
 
 
 @app.post("/rapoarte")
-def rapoarte(r: Raport) -> dict:
+def rapoarte(r: Raport, request: Request) -> dict:
     """Procesează un raport nou; întoarce StepTrace (extracție, potrivire, predicție, scor)."""
     if not r.text.strip():
         raise HTTPException(422, "text gol")
     return pipeline.proceseaza(r.text, r.sursa, r.data.isoformat() if r.data else None,
                               r.locatie.model_dump() if r.locatie else None,
-                              r.locatie_operator.model_dump(exclude_none=True) if r.locatie_operator else None)
+                              r.locatie_operator.model_dump(exclude_none=True) if r.locatie_operator else None,
+                              ip=limite_ai.ip_client(request))
 
 
 @app.get("/locatie-operator-demo")

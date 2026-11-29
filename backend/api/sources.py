@@ -103,6 +103,11 @@ def _are_cheie() -> bool:
                                  for l in env.read_text().splitlines())
 
 
+def _ai_live() -> bool:
+    import os
+    return os.environ.get("EXTRACT_ALLOW_API") == "1" and _are_cheie()
+
+
 def mod() -> dict:
     """Ce sursă folosește fiecare parte: motor | fisiere | stub."""
     if engine_func("snapshot"):
@@ -115,7 +120,8 @@ def mod() -> dict:
         "retea": retea,
         "evenimente": "motor" if engine_func("timeline") else
                       ("fisiere" if (MODEL_DIR / "timeline.json").exists() else "stub"),
-        "extractie": ("claude" if _are_cheie() else "stub (rezervă: cheie API lipsă)") if extract_func() else "stub",
+        "extractie": (("AI live (Haiku), cu limite" if _ai_live() else "cache + regex (fără AI live)")
+                      if extract_func() else "stub"),
         "motor": "real" if engine_func("apply_event") else
                  ("partial_match_event" if engine_func("match_event") else "stub"),
     }
